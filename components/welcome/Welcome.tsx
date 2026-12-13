@@ -3,8 +3,10 @@ import { Image, ScrollView, Text, View } from "react-native";
 import images from "@constants/images";
 import CustomButton from "@components/customs/CustomButton";
 import { router } from "expo-router";
+import { useGlobal } from "@contexts/GlobalProvider";
 
 export default function Welcome() {
+  const { isLoading } = useGlobal();
   return (
     <ScrollView
       contentContainerStyle={{
@@ -46,6 +48,7 @@ export default function Welcome() {
       <CustomButton
         title="Continue with email"
         containerStyles="p-4 w-full mt-7"
+        disabled={isLoading}
         onPress={() => {
           router.push("sign-in");
         }}
